@@ -1,0 +1,110 @@
+
+.yui-avatar2d-container {
+  position: relative;
+  width: 300px;
+  height: 400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #eafff5 60%, #e0f7ff 100%);
+  border-radius: 32px;
+  box-shadow: 0 0 32px 8px #aaffcc88, 0 0 64px 16px #88e0ff44, 0 2px 16px #0002;
+  border: 3px solid #baffd6;
+  overflow: visible;
+  animation: yui-float 3s ease-in-out infinite;
+}
+
+@keyframes yui-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+.yui-avatar2d-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+  filter: drop-shadow(0 0 24px #aaffccbb) drop-shadow(0 0 32px #88e0ff88);
+  border-radius: 24px;
+  transition: filter 0.2s;
+}
+/* Fantasy particle effect */
+.yui-avatar2d-particles {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  overflow: visible;
+}
+
+/* Simulated hand/wing waving using pseudo-elements */
+.yui-avatar2d-container::before,
+.yui-avatar2d-container::after {
+  content: '';
+  position: absolute;
+  width: 60px;
+  height: 120px;
+  background: transparent;
+  top: 110px;
+  z-index: 2;
+  pointer-events: none;
+}
+.yui-avatar2d-container::before {
+  left: 10px;
+  border-left: 8px solid #aaa;
+  border-radius: 60px 0 60px 60px;
+  transform-origin: top right;
+  animation: yui-wave-left 2.2s infinite alternate;
+  opacity: 0.18;
+}
+.yui-avatar2d-container::after {
+  right: 10px;
+  border-right: 8px solid #aaa;
+  border-radius: 0 60px 60px 60px;
+  transform-origin: top left;
+  animation: yui-wave-right 2.2s infinite alternate-reverse;
+  opacity: 0.18;
+}
+@keyframes yui-wave-left {
+  0% { transform: rotate(-8deg); }
+  100% { transform: rotate(18deg); }
+}
+@keyframes yui-wave-right {
+  0% { transform: rotate(8deg); }
+  100% { transform: rotate(-18deg); }
+}
+
+.yui-mouth {
+  position: absolute;
+  left: 47.2%; /* Move mouth 2% more left */
+  top: 34%;
+  width: 12px;
+  height: 3px;
+  background: #b97a56;
+  border-radius: 0 0 6px 6px;
+  transform: translate(-50%, 0) scaleY(0.7);
+  opacity: 0.85;
+  transition: transform 0.1s;
+  z-index: 3;
+  pointer-events: none;
+  box-shadow: 0 1px 2px #0001;
+}
+.yui-mouth-talking {
+  animation: yui-mouth-talk 0.25s infinite alternate;
+}
+@keyframes yui-mouth-talk {
+  0% { transform: translate(-50%, 0) scaleY(0.2); }
+  100% { transform: translate(-50%, 0) scaleY(1.2); }
+}
+
+/* Speaking glow effect */
+.yui-avatar2d-speaking {
+  box-shadow: 0 0 32px 8px #aaf6, 0 2px 16px #0002;
+  transition: box-shadow 0.2s;
+}
